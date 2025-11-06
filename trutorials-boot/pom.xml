@@ -125,6 +125,11 @@
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>pro.shushi.oinone.trutorials</groupId>
+            <artifactId>trutorials-expenses-core</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
