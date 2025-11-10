@@ -29,48 +29,62 @@
     <!-- 平台功能 -->
     <pamirs.core.version>6.2.12</pamirs.core.version>
     <oinone.trutorials.version>1.0.0-SNAPSHOT</oinone.trutorials.version>
+    <oinone-bom.version>6.2.10</oinone-bom.version>
   </properties>
   <modules>
     <module>trutorials-boot</module>
     <module>trutorials-expenses</module>
+    <module>trutorials-account</module>
+    <module>trutorials-expenses-account</module>
+    <module>trutorials-ce-expenses</module>
   </modules>
   <dependencyManagement>
     <dependencies>
+<!--      <dependency>-->
+<!--        <groupId>pro.shushi.pamirs</groupId>-->
+<!--        <artifactId>pamirs-k2</artifactId>-->
+<!--        <version>${pamirs.k2.version}</version>-->
+<!--        <type>pom</type>-->
+<!--        <scope>import</scope>-->
+<!--      </dependency>-->
+<!--      <dependency>-->
+<!--        <groupId>pro.shushi.pamirs</groupId>-->
+<!--        <artifactId>pamirs-framework</artifactId>-->
+<!--        <version>${pamirs.framework.version}</version>-->
+<!--        <type>pom</type>-->
+<!--        <scope>import</scope>-->
+<!--      </dependency>-->
+<!--      <dependency>-->
+<!--        <groupId>pro.shushi.pamirs.boot</groupId>-->
+<!--        <artifactId>pamirs-boot-dependencies</artifactId>-->
+<!--        <version>${pamirs.boot.version}</version>-->
+<!--        <type>pom</type>-->
+<!--        <scope>import</scope>-->
+<!--      </dependency>-->
+<!--      <dependency>-->
+<!--        <groupId>pro.shushi.pamirs.core</groupId>-->
+<!--        <artifactId>pamirs-core-dependencies</artifactId>-->
+<!--        <version>${pamirs.core.version}</version>-->
+<!--        <type>pom</type>-->
+<!--        <scope>import</scope>-->
+<!--      </dependency>-->
+<!--      <dependency>-->
+<!--        <groupId>pro.shushi.pamirs.middleware</groupId>-->
+<!--        <artifactId>pamirs-middleware-dependencies</artifactId>-->
+<!--        <version>${pamirs.middleware.version}</version>-->
+<!--        <type>pom</type>-->
+<!--        <scope>import</scope>-->
+<!--      </dependency>-->
+
+<!--      企业版本-->
       <dependency>
-        <groupId>pro.shushi.pamirs</groupId>
-        <artifactId>pamirs-k2</artifactId>
-        <version>${pamirs.k2.version}</version>
+        <groupId>pro.shushi</groupId>
+        <artifactId>oinone-bom</artifactId>
+        <version>${oinone-bom.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
-      <dependency>
-        <groupId>pro.shushi.pamirs</groupId>
-        <artifactId>pamirs-framework</artifactId>
-        <version>${pamirs.framework.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>pro.shushi.pamirs.boot</groupId>
-        <artifactId>pamirs-boot-dependencies</artifactId>
-        <version>${pamirs.boot.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>pro.shushi.pamirs.core</groupId>
-        <artifactId>pamirs-core-dependencies</artifactId>
-        <version>${pamirs.core.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>pro.shushi.pamirs.middleware</groupId>
-        <artifactId>pamirs-middleware-dependencies</artifactId>
-        <version>${pamirs.middleware.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
+<!--      ********************************-->
       <dependency>
         <groupId>mysql</groupId>
         <artifactId>mysql-connector-java</artifactId>
@@ -84,6 +98,37 @@
       <dependency>
         <groupId>pro.shushi.oinone.trutorials</groupId>
         <artifactId>trutorials-expenses-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>pro.shushi.oinone.trutorials</groupId>
+        <artifactId>trutorials-account-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>pro.shushi.oinone.trutorials</groupId>
+        <artifactId>trutorials-account-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>pro.shushi.oinone.trutorials</groupId>
+        <artifactId>trutorials-expenses-account-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>pro.shushi.oinone.trutorials</groupId>
+        <artifactId>trutorials-expenses-account-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>pro.shushi.oinone.trutorials</groupId>
+        <artifactId>trutorials-ce-expenses-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>pro.shushi.oinone.trutorials</groupId>
+        <artifactId>trutorials-ce-expenses-core</artifactId>
         <version>${project.version}</version>
       </dependency>
     </dependencies>

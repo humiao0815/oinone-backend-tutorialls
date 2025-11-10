@@ -47,7 +47,11 @@ logging:
     root: info
     pro.shushi.pamirs.framework.connectors.data.mapper.PamirsMapper: info
     pro.shushi.pamirs.framework.connectors.data.mapper.GenericMapper: info # mybatis sql日志
+    org.apache.dubbo.registry.client.metadata.store.RemoteMetadataServiceImpl: off
 pamirs:
+  license:
+    path: licence/oinone-demo.lic
+    subject: oinone-demo
   framework:
     system:
       system-ds-key: base
@@ -56,6 +60,9 @@ pamirs:
       ds-map:
         base: base
         expenses: biz
+        account: biz
+        expenses_account: biz
+        ce_expenses: biz
   datasource:
     biz:
       driverClassName: com.mysql.cj.jdbc.Driver
@@ -95,3 +102,6 @@ pamirs:
       - sys_setting
       - trigger
       - expenses
+      - account
+      - expenses_account
+      - ce_expenses

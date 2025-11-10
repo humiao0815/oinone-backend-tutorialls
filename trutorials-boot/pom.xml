@@ -105,6 +105,12 @@
             <artifactId>pamirs-trigger-core</artifactId>
         </dependency>
 
+
+        <!-- 启动加速 -->
+<!--        <dependency>-->
+<!--            <groupId>pro.shushi.pamirs.framework</groupId>-->
+<!--            <artifactId>pamirs-framework-turbo-ee</artifactId>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-test</artifactId>
@@ -126,9 +132,79 @@
             <artifactId>mysql-connector-java</artifactId>
         </dependency>
 
+        <!-- 公共包 - 企业版 -->
+        <dependency>
+            <groupId>pro.shushi.pamirs.core</groupId>
+            <artifactId>pamirs-core-common-ee</artifactId>
+        </dependency>
+
+        <!-- 应用中心 - 企业版 -->
+        <dependency>
+            <groupId>pro.shushi.pamirs.core</groupId>
+            <artifactId>pamirs-apps-ee</artifactId>
+        </dependency>
+
+        <!-- 权限 - 企业版 -->
+        <dependency>
+            <groupId>pro.shushi.pamirs.core</groupId>
+            <artifactId>pamirs-auth3-ee-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pro.shushi.pamirs.core</groupId>
+            <artifactId>pamirs-auth3-ee-view</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pro.shushi.pamirs.core</groupId>
+            <artifactId>pamirs-auth3-ee-rbac-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pro.shushi.pamirs.core</groupId>
+            <artifactId>pamirs-auth3-ee-rbac-view</artifactId>
+        </dependency>
+
+        <!-- 远程调用(发布和订阅Dubbo服务) -->
+        <dependency>
+            <groupId>pro.shushi.pamirs.distribution</groupId>
+            <artifactId>pamirs-distribution-faas</artifactId>
+        </dependency>
+
+        <!-- 启动加速 -->
+        <dependency>
+            <groupId>pro.shushi.pamirs.framework</groupId>
+            <artifactId>pamirs-framework-turbo-ee</artifactId>
+        </dependency>
+
+        <!-- 分布式缓存 -->
+        <dependency>
+            <groupId>pro.shushi.pamirs.distribution</groupId>
+            <artifactId>pamirs-distribution-gateway</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pro.shushi.pamirs.distribution</groupId>
+            <artifactId>pamirs-distribution-session</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pro.shushi.pamirs.distribution</groupId>
+            <artifactId>pamirs-distribution-session-cd</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>pro.shushi.oinone.trutorials</groupId>
             <artifactId>trutorials-expenses-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>pro.shushi.oinone.trutorials</groupId>
+            <artifactId>trutorials-account-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>pro.shushi.oinone.trutorials</groupId>
+            <artifactId>trutorials-expenses-account-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pro.shushi.oinone.trutorials</groupId>
+            <artifactId>trutorials-ce-expenses-core</artifactId>
         </dependency>
     </dependencies>
 
