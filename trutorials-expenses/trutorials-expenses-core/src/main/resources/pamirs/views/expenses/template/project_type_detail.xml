@@ -1,0 +1,32 @@
+<view name="detailView1" type="DETAIL" cols="2" model="expenses.ProjectType">
+    <template slot="actions" autoFill="true"/>
+    <template slot="fields">
+        <pack widget="group" title="基础信息">
+            <field span="1" invisible="true" data="id" label="ID" readonly="true"/>
+            <field span="1" data="name" label="名称"/>
+            <field span="1" data="createDate" label="创建时间" readonly="true"/>
+            <field span="1" data="writeDate" label="更新时间" readonly="true"/>
+        </pack>
+        <pack widget="tabs" cols="2">
+            <pack widget="tab" title="项目列表">
+                <field widget="Table" data="projects" label="项目列表">
+                    <view type="TABLE" cols="2" model="expenses.ProjectInfo" enablesSequence="false" operation="false">
+                        <template slot="table" sortable="true" ordering="budgetAmount desc">
+                            <field span="1" invisible="true" data="id" label="ID" readonly="true"/>
+                            <field span="1" data="name" label="项目名称"/>
+                            <field span="1" data="budgetAmount" label="项目预算"/>
+                            <field span="1" data="status" label="状态">
+                                <options>
+                                    <option name="DRAFT" displayName="草稿" value="DRAFT" state="ACTIVE"/>
+                                    <option name="NOT_ENABLED" displayName="未启用" value="NOT_ENABLED" state="ACTIVE"/>
+                                    <option name="ENABLED" displayName="已启用" value="ENABLED" state="ACTIVE"/>
+                                    <option name="DISABLED" displayName="已禁用" value="DISABLED" state="ACTIVE"/>
+                                </options>
+                            </field>
+                        </template>
+                    </view>
+                </field>
+            </pack>
+        </pack>
+    </template>
+</view>

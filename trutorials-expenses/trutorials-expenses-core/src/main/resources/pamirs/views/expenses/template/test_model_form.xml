@@ -1,0 +1,26 @@
+<view name="formView1" type="FORM" cols="2" model="expenses.TestModel">
+    <template slot="actions" autoFill="true"/>
+    <template slot="fields">
+        <pack widget="group" title="基础信息">
+            <field span="1" invisible="true" priority="5" data="id" label="ID" readonly="true"/>
+            <field span="1" offset="0" priority="101" data="name" label="名称" defaultValue="Ux配置的默认值" queryMode="DOMAIN"/>
+            <field span="1" offset="0" priority="103" data="code" label="编码" hint="为空时自动生成" readonly="true" queryMode="DOMAIN"/>
+            <field span="1" data="X1" label="X1"/>
+            <field span="1" data="X2" label="X2"/>
+            <field span="1" data="Y" label="Y" compute="activeRecord.X1 * activeRecord.X2"/>
+        </pack>
+        <pack widget="group" title="时间相关">
+            <field span="1" priority="102" data="date" label="日期字段"/>
+        </pack>
+        <pack widget="tabs">
+            <pack widget="group" title="枚举相关" cols="1">
+                <field span="1" priority="104" data="testEnum" label="测试枚举">
+                    <options>
+                        <option name="enum1" displayName="枚举1" value="enum1" state="ACTIVE"/>
+                        <option name="enum2" displayName="枚举2" value="enum1" state="ACTIVE"/>
+                    </options>
+                </field>
+            </pack>
+        </pack>
+    </template>
+</view>

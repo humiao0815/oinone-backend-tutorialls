@@ -1,0 +1,111 @@
+<view name="detailView1" type="DETAIL" cols="2" model="expenses.ProjectInfo">
+    <template slot="actions" autoFill="true"/>
+    <template slot="fields">
+        <pack widget="group" title="基础信息">
+            <field span="1" invisible="true" data="id" label="ID" readonly="true"/>
+            <field span="1" data="code" label="项目编码"/>
+            <field span="1" data="name" label="项目名称"/>
+            <field span="1" data="status" label="状态">
+                <options>
+                    <option name="DRAFT" displayName="草稿" value="DRAFT" state="ACTIVE"/>
+                    <option name="NOT_ENABLED" displayName="未启用" value="NOT_ENABLED" state="ACTIVE"/>
+                    <option name="ENABLED" displayName="已启用" value="ENABLED" state="ACTIVE"/>
+                    <option name="DISABLED" displayName="已禁用" value="DISABLED" state="ACTIVE"/>
+                </options>
+            </field>
+            <field span="1" data="projectVisibility" label="项目可见性">
+                <options>
+                    <option name="PUBLIC" displayName="公开项目" value="public" state="ACTIVE"/>
+                    <option name="PRIVATE" displayName="私有项目" value="private" state="ACTIVE"/>
+                </options>
+            </field>
+            <field span="1" data="isKeyProject" label="是否为重点项目"/>
+
+            <field span="1" data="partnerType" label="伙伴类型" clearFields="partners">
+                <options>
+                    <option name="NONE" displayName="未知" value="NONE" state="ACTIVE"/>
+                    <option name="COMPANY" displayName="公司" value="COMPANY" state="ACTIVE"/>
+                    <option name="PERSON" displayName="个人" value="PERSON" state="ACTIVE"/>
+                </options>
+            </field>
+
+            <field span="1" priority="116" widget="Select" data="partners" label="外部关联方">
+                <options>
+                    <option references="business.PamirsPartner" referencesModelName="pamirsPartner" referencesModuleName="business" referencesType="STORE">
+                        <field name="name" data="name" label="名称" ttype="STRING" store="true" relationStore="false"/>
+                        <field name="id" data="id" label="ID" ttype="INTEGER" store="true" relationStore="false"/>
+                    </option>
+                </options>
+            </field>
+            <field span="1" priority="119" data="reimbursedAmount" label="已报销金额"/>
+        </pack>
+
+        <pack widget="tabs">
+            <pack widget="group" title="详细信息" cols="2">
+                <field span="1" data="startDate" label="开始时间"/>
+                <field span="1" data="projectYear" label="所属年份"/>
+                <field span="1" data="staffSize" label="人员投入规模"/>
+                <field span="1" data="budgetPerCapita" label="人均预算"/>
+                <field span="1" data="budgetAmount" label="项目预算" compute="activeRecord.staffSize*activeRecord.budgetPerCapita"/>
+            </pack>
+
+            <pack widget="group" title="项目描述" cols="1">
+                <field data="remark" label="项目描述"/>
+            </pack>
+
+            <pack widget="group" title="其他信息" cols="2">
+                <field span="1" data="user" label="项目发起人">
+                    <options>
+                        <option references="user.PamirsUser" referencesModelName="pamirsUser" referencesModuleName="user" referencesType="STORE" referencesPks="id" referencesUniques="login" referencesLabelFields="name">
+                            <field name="name" data="name" label="名称" ttype="STRING" store="true" relationStore="false"/>
+                            <field name="id" data="id" label="ID" ttype="INTEGER" store="true" relationStore="false"/>
+                        </option>
+                    </options>
+                </field>
+                <field span="1" invisible="true" data="userId" label="项目发起人Id" readonly="true" compute="activeRecord.user.id"/>
+                <field span="1" data="projectType" label="项目类型">
+                    <options>
+                        <option references="expenses.ProjectType" referencesModelName="projectType" referencesModuleName="expenses" referencesType="STORE" referencesPks="id" referencesUniques="" referencesLabelFields="">
+                            <field name="name" data="name" label="名称" ttype="STRING" store="true" relationStore="false"/>
+                            <field name="id" data="id" label="ID" ttype="INTEGER" store="true" relationStore="false"/>
+                        </option>
+                    </options>
+                </field>
+                <field span="1" invisible="true" data="projectTypeId" label="项目类型Id" readonly="true" compute="activeRecord.projectType.id"/>
+            </pack>
+            <pack widget="tab" title="报销单">
+                <field widget="Table" data="expenseBills" label="false">
+                    <view type="TABLE" cols="2" model="expenses.ExpenseBill" enableSequence="false" operation="false">
+                        <template slot="fields">
+                            <field span="1" invisible="true" data="id" label="ID" readonly="true"/>
+                            <field span="1" data="code" label="报销单号"/>
+                            <field span="1" data="item" label="费用项"/>
+                            <field span="1" data="reason" label="事由"/>
+                            <field span="1" data="amount" label="报销金额"/>
+                            <field span="1" widget="Upload" data="attachment" label="附件（电子发票）"/>
+                            <field span="1" data="projectInfoId" label="项目Id"/>
+                            <field span="1" data="status" label="状态">
+                                <options>
+                                    <option name="DRAFT" displayName="草稿" value="DRAFT" state="ACTIVE"/>
+                                    <option name="NOT_ENABLED" displayName="未启用" value="NOT_ENABLED" state="ACTIVE"/>
+                                    <option name="ENABLED" displayName="已启用" value="ENABLED" state="ACTIVE"/>
+                                    <option name="DISABLED" displayName="已禁用" value="DISABLED" state="ACTIVE"/>
+                                </options>
+                            </field>
+                            <field span="1" data="createDate" label="创建时间" readonly="true"/>
+                            <field span="1" data="writeDate" label="更新时间" readonly="true"/>
+                            <field span="1" data="createUid" label="创建人ID"/>
+                            <field span="1" data="writeUid" label="更新人ID"/>
+                        </template>
+                        <template slot="search" autoFill="true" cols="4"/>
+                    </view>
+                    <options>
+                        <option references="expenses.ExpenseBill" referencesModelName="expenseBill" referencesModuleName="expenses" referencesType="STORE" referencesPks="id" referencesUniques="" referencesLabelFields="">
+                            <field name="id" data="id" label="ID" ttype="INTEGER" store="true" relationStore="false"/>
+                        </option>
+                    </options>
+                </field>
+            </pack>
+        </pack>
+    </template>
+</view>
